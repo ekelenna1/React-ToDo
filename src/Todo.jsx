@@ -1,6 +1,6 @@
 import './Todo.css'
 
-function Todo({ todo }) {
+function Todo({ todo, deleteTodo }) {
   return (
     <div className={`todo-item ${todo.completed ? 'completed' : ''}`}>
         <input 
@@ -11,7 +11,13 @@ function Todo({ todo }) {
         <p className={`todo-text ${todo.completed ? 'completed' : ''}`}>
           {todo.text}
         </p> 
-        <button className="delete-btn">Delete</button>
+
+        <button 
+            className="delete-btn" 
+            onClick={() => deleteTodo(todo.id)}
+        >
+            Delete
+        </button>
     </div>
   )
 }
