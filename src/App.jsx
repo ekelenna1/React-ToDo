@@ -1,32 +1,48 @@
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import washuLogo from './assets/washu.svg'
+import { useState, useEffect } from 'react'
+import axios from 'axios'
 import './App.css'
+import Todo from './Todo';
+import NewTodo from './NewTodo';
 
 function App() {
+  const [todos, setTodos] = useState([]);
+  
+  const API_URL = "https://cse2004.us/todos"; 
+  const API_KEY = "6a53a8-65fee9-2b1f32-2fb65b-f3dc8b";
+
+  useEffect(() => {
+    const config = {
+      headers: {
+        "x-api-key": API_KEY
+      }
+    };
+
+    axios.get(API_URL, config)
+      .then(response => {
+        setTodos(response.data);
+      })
+      .catch(error => console.error("Error fetching data:", error));
+  }, []); 
 
   return (
     <>
-      <div>
-        <a href="https://washu.edu" target="_blank" rel="noreferrer">
-          <img src={washuLogo} className="logo washu" alt="WashU logo" />
-        </a>
-        <a href="https://vitejs.dev" target="_blank" rel="noreferrer">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank" rel="noreferrer">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>WashU + Vite + React</h1>
-      <div className="card">
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the WashU, Vite and React logos to learn more
-      </p>
+      <header>
+        <h1>To Do</h1>
+      </header>
+
+      <main>
+        <NewTodo />
+
+        <section id="todo-list">
+          {todos.map((todo) => (
+             <Todo key={todo.id} todo={todo} />
+          ))}
+        </section>
+      </main>
+      
+      <footer>
+        {/* stuff */}
+      </footer>
     </>
   )
 }

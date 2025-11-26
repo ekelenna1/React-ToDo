@@ -1,43 +1,65 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Lato:wght@400;700&display=swap');
+
+:root {
+    --bg-color: #f4f7f6;
+    --main-color: #ffffff;
+    --text-color: #333;
+    --heading-font: 'Merriweather', serif;
+    --body-font: 'Lato', sans-serif;
+    --primary-color: #007bff;
+    --primary-text: #ffffff;
+    --danger-color: #dc3545;
+    --danger-text: #ffffff;
+    --completed-color: #6c757d;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+body {
+    font-family: var(--body-font);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+h1, h2 {
+    font-family: var(--heading-font);
+    font-weight: 700;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+header {
+    text-align: center;
+    padding: 1rem 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 1rem;
 }
 
-.card {
-  padding: 2em;
+section {
+    background-color: var(--main-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
 }
 
-.read-the-docs {
-  color: #888;
+
+.delete-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-family: var(--body-font);
+    border: none;
+    background-color: var(--danger-color);
+    color: var(--danger-text);
+    cursor: pointer;
+    border-radius: 4px;
+    margin-left: 1rem;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
 }
