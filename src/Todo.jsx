@@ -1,12 +1,12 @@
 import './Todo.css'
 
-function Todo({ todo, deleteTodo }) {
+function Todo({ todo, deleteTodo, toggleComplete }) {
   return (
     <div className={`todo-item ${todo.completed ? 'completed' : ''}`}>
         <input 
           type="checkbox" 
           checked={todo.completed} 
-          readOnly 
+          onChange={() => toggleComplete(todo)} 
         />
         <p className={`todo-text ${todo.completed ? 'completed' : ''}`}>
           {todo.text}
