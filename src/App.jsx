@@ -5,7 +5,7 @@ import Todo from './Todo';
 import NewTodo from './NewTodo';
 
 const API_URL = "https://cse2004.us/todos"; 
-const API_KEY = "6a53a8-65fee9-2b1f32-2fb65b-f3dc8b"; 
+const API_KEY = import.meta.env.VITE_API_KEY; 
 
 axios.defaults.headers.common['x-api-key'] = API_KEY;
 
